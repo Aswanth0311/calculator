@@ -19,6 +19,7 @@ To design and develop a simple calculator using HTML, CSS, and JavaScript to per
 
 ## PROGRAM
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -157,7 +158,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   function render() {
     resEl.classList.toggle("error", hasError);
     resEl.textContent = current;
-    exprEl.textContent = (previous !== null && operator) ? previous + " " + operator : "";
+    exprEl.textContent = (previous !== null && operator) ? previous + " " + operator + (current !== "0" || !justEvaluated ? "" : "") : "";
   }
 
   function reset() {
@@ -221,8 +222,8 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     var shownExpr = previous + " " + operator + " " + current + (chained ? "" : " =");
     current = format(r);
     if (current === "Error") { showError("Invalid result"); return false; }
-    previous = null; operator = null;
-    if (!chained) justEvaluated = true;
+    if (chained) { previous = null; operator = null; }
+    else { previous = null; operator = null; justEvaluated = true; }
     resEl.textContent = current;
     exprEl.textContent = chained ? "" : shownExpr;
     return true;
@@ -262,14 +263,12 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 </script>
 </body>
 </html>
+```
 
 ## OUTPUT
-<img width="1910" height="933" alt="Screenshot 2026-12-04 173025" src="https://github.com/user-attachments/assets/1332a1fb-1907-4cc3-9262-92218cc0913a" />
 
+<img width="1910" height="933" alt="Screenshot 2026-12-04 173025" src="https://github.com/user-attachments/assets/23c8f83e-7b7f-4320-82b9-01be61dcd527" />
 
-## RESULT
-
-Thus, a JavaScript-based calculator was successfully designed and developed to perform basic arithmetic operations using HTML, CSS, and JavaScript.
 
 ## RESULT
 
